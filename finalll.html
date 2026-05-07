@@ -1,0 +1,285 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:#f0f4f8;min-height:700px;padding:2rem 1rem;font-family:var(--font-sans)}
+.shell{background:#fff;border-radius:16px;max-width:480px;margin:0 auto;overflow:hidden;border:0.5px solid #e2e8f0}
+.top-bar{background:#185FA5;padding:1.5rem 1.75rem}
+.top-bar-row{display:flex;align-items:center;justify-content:space-between}
+.top-logo{display:flex;align-items:center;gap:10px}
+.top-logo i{font-size:22px;color:#B5D4F4}
+.top-logo-text .t1{font-size:15px;font-weight:500;color:#fff}
+.top-logo-text .t2{font-size:11px;color:#85B7EB;margin-top:1px}
+.top-pill{background:#0C447C;padding:4px 10px;border-radius:20px;font-size:11px;color:#B5D4F4;font-weight:500}
+.stepper{display:flex;align-items:center;padding:1.1rem 1.75rem;border-bottom:0.5px solid #e9eef4;background:#fff}
+.stp{display:flex;align-items:center;gap:6px;flex:1}
+.snum{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;border:1.5px solid #cbd5e1;color:#94a3b8;flex-shrink:0;transition:all .2s}
+.snum.active{background:#185FA5;border-color:#185FA5;color:#fff}
+.snum.done{background:#EAF3DE;border-color:#3B6D11;color:#3B6D11}
+.slbl{font-size:12px;color:#94a3b8;transition:color .2s;white-space:nowrap}
+.slbl.active{color:#185FA5;font-weight:500}
+.slbl.done{color:#3B6D11}
+.sline{flex:1;height:1px;background:#e2e8f0;margin:0 6px;max-width:36px;transition:background .2s}
+.sline.done{background:#3B6D11}
+.body{padding:1.5rem 1.75rem}
+.sec-title{font-size:13px;font-weight:500;color:#185FA5;margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+.sec-title i{font-size:15px}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:12px;font-weight:500;color:#475569;margin-bottom:5px}
+.field label i{font-size:13px;vertical-align:-1px;margin-right:4px;color:#94a3b8}
+.field input,.field select{width:100%;padding:10px 12px;border:0.5px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;color:#1e293b;outline:none;transition:border-color .15s,box-shadow .15s;font-family:var(--font-sans)}
+.field input:focus,.field select:focus{border-color:#185FA5;box-shadow:0 0 0 3px rgba(24,95,165,0.1)}
+.field input::placeholder{color:#b0bec5;font-size:13px}
+.field select{color:#1e293b;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{font-size:12px;color:#A32D2D;background:#FCEBEB;padding:7px 10px;border-radius:8px;margin-top:8px;display:none}
+.btn-blue{width:100%;padding:11px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px;transition:background .15s;font-family:var(--font-sans)}
+.btn-blue:hover{background:#0C447C}
+.btn-blue:active{transform:scale(0.98)}
+.btn-ghost{width:100%;padding:10px;background:transparent;color:#64748b;border:0.5px solid #cbd5e1;border-radius:8px;font-size:13px;cursor:pointer;margin-top:8px;transition:background .15s;font-family:var(--font-sans)}
+.btn-ghost:hover{background:#f8fafc}
+.otp-sent-info{background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:8px;padding:10px 14px;margin-bottom:1.25rem;font-size:12px;color:#0C447C;line-height:1.6;text-align:left}
+.otp-boxes{display:flex;gap:10px;justify-content:center;margin-bottom:1.25rem}
+.obox{width:48px;height:54px;border:0.5px solid #cbd5e1;border-radius:8px;font-size:22px;font-weight:500;text-align:center;background:#fff;color:#1e293b;outline:none;transition:border-color .15s;-moz-appearance:textfield}
+.obox::-webkit-outer-spin-button,.obox::-webkit-inner-spin-button{-webkit-appearance:none}
+.obox:focus{border-color:#185FA5;box-shadow:0 0 0 3px rgba(24,95,165,0.1)}
+.obox.filled{border-color:#185FA5;background:#f0f6ff}
+.resend-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;padding:0 2px}
+.rtxt{font-size:12px;color:#64748b}
+.rbtn{background:none;border:none;font-size:12px;color:#185FA5;cursor:pointer;font-weight:500;padding:0}
+.rbtn:disabled{color:#b0bec5;cursor:default}
+.err{font-size:12px;color:#A32D2D;background:#FCEBEB;padding:7px 10px;border-radius:8px;margin-top:8px;display:none}
+.success-wrap{padding:2rem 1.75rem;text-align:center}
+.success-circle{width:68px;height:68px;background:#EAF3DE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.success-circle i{font-size:30px;color:#3B6D11}
+.success-wrap h3{font-size:19px;font-weight:500;color:#1e293b;margin-bottom:6px}
+.success-wrap p{font-size:13px;color:#64748b;margin-bottom:1.5rem;line-height:1.6}
+.receipt{background:#f8fafc;border-radius:10px;padding:14px 16px;text-align:left;margin-bottom:1.25rem;border:0.5px solid #e2e8f0}
+.rrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #e9eef4}
+.rrow:last-child{border-bottom:none}
+.rk{font-size:12px;color:#64748b}
+.rv{font-size:12px;font-weight:500;color:#1e293b;text-align:right;max-width:55%}
+.btn-new{width:100%;padding:10px;background:#f1f5f9;color:#185FA5;border:0.5px solid #B5D4F4;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s;font-family:var(--font-sans)}
+.btn-new:hover{background:#E6F1FB}
+.footer{border-top:0.5px solid #e9eef4;padding:12px 1.75rem;background:#f8fafc}
+.footer-credit{font-size:11px;color:#94a3b8;line-height:1.8;text-align:center}
+.footer-credit strong{color:#64748b;font-weight:500}
+.footer-credit .ul{text-decoration:underline;text-underline-offset:2px;color:#64748b;font-weight:500}
+</style>
+
+<h2 class="sr-only">Student registration portal with OTP verification</h2>
+<div class="app">
+<div class="shell">
+
+  <div class="top-bar">
+    <div class="top-bar-row">
+      <div class="top-logo">
+        <i class="ti ti-user-plus" aria-hidden="true"></i>
+        <div class="top-logo-text">
+          <div class="t1">Student registration portal</div>
+          <div class="t2">Secure OTP-based enrollment system</div>
+        </div>
+      </div>
+      <div class="top-pill">Live</div>
+    </div>
+  </div>
+
+  <div class="stepper">
+    <div class="stp"><div class="snum active" id="sn1">1</div><div class="slbl active" id="sl1">Your info</div></div>
+    <div class="sline" id="ln1"></div>
+    <div class="stp"><div class="snum" id="sn2">2</div><div class="slbl" id="sl2">Verify OTP</div></div>
+    <div class="sline" id="ln2"></div>
+    <div class="stp"><div class="snum" id="sn3">3</div><div class="slbl" id="sl3">Registered</div></div>
+  </div>
+
+  <div id="step1" class="body">
+    <div class="sec-title"><i class="ti ti-forms" aria-hidden="true"></i>Fill in your details</div>
+    <div class="row2">
+      <div class="field">
+        <label><i class="ti ti-user" aria-hidden="true"></i>First name</label>
+        <input type="text" id="f-fname" placeholder="e.g. Aditya"/>
+      </div>
+      <div class="field">
+        <label><i class="ti ti-user" aria-hidden="true"></i>Last name</label>
+        <input type="text" id="f-lname" placeholder="e.g. Sharma"/>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label><i class="ti ti-id-badge" aria-hidden="true"></i>Student ID / Roll no.</label>
+        <input type="text" id="f-roll" placeholder="e.g. MRT24UGBCS001"/>
+      </div>
+      <div class="field">
+        <label><i class="ti ti-building" aria-hidden="true"></i>Programme</label>
+        <select id="f-prog">
+          <option value="">Select course</option>
+          <option value="B.Tech CSE">B.Tech CSE</option>
+          <option value="B.Tech ECE">B.Tech ECE</option>
+          <option value="B.Tech ME">B.Tech ME</option>
+          <option value="B.Tech Civil">B.Tech Civil</option>
+          <option value="BCA">BCA</option>
+          <option value="MCA">MCA</option>
+          <option value="MBA">MBA</option>
+          <option value="M.Tech CSE">M.Tech CSE</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label><i class="ti ti-mail" aria-hidden="true"></i>Email address</label>
+      <input type="email" id="f-email" placeholder="your.email@university.ac.in"/>
+    </div>
+    <div class="field">
+      <label><i class="ti ti-phone" aria-hidden="true"></i>Mobile number</label>
+      <input type="tel" id="f-phone" placeholder="10-digit mobile number" maxlength="10"/>
+    </div>
+    <div id="err1" class="err"></div>
+    <button class="btn-blue" onclick="goStep2()">
+      <i class="ti ti-send" style="font-size:15px" aria-hidden="true"></i>Send OTP
+    </button>
+  </div>
+
+  <div id="step2" style="display:none" class="body">
+    <div class="sec-title"><i class="ti ti-device-mobile" aria-hidden="true"></i>Verify your number</div>
+    <div class="otp-sent-info" id="otp-info"></div>
+    <div class="otp-boxes">
+      <input class="obox" type="number" id="o0"/>
+      <input class="obox" type="number" id="o1"/>
+      <input class="obox" type="number" id="o2"/>
+      <input class="obox" type="number" id="o3"/>
+      <input class="obox" type="number" id="o4"/>
+      <input class="obox" type="number" id="o5"/>
+    </div>
+    <div class="resend-row">
+      <span class="rtxt" id="rtxt">Resend in <strong id="tcnt">60</strong>s</span>
+      <button class="rbtn" id="rbtn" disabled onclick="resend()">Resend OTP</button>
+    </div>
+    <div id="err2" class="err"></div>
+    <button class="btn-blue" onclick="verify()">
+      <i class="ti ti-shield-check" style="font-size:15px" aria-hidden="true"></i>Verify &amp; register
+    </button>
+    <button class="btn-ghost" onclick="back()">Back</button>
+  </div>
+
+  <div id="step3" style="display:none" class="success-wrap">
+    <div class="success-circle"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+    <h3>Registration successful!</h3>
+    <p>You have been registered successfully. Your details are confirmed below.</p>
+    <div class="receipt">
+      <div class="rrow"><span class="rk">Full name</span><span class="rv" id="s-name">—</span></div>
+      <div class="rrow"><span class="rk">Student ID</span><span class="rv" id="s-roll">—</span></div>
+      <div class="rrow"><span class="rk">Programme</span><span class="rv" id="s-prog">—</span></div>
+      <div class="rrow"><span class="rk">Mobile</span><span class="rv" id="s-phone">—</span></div>
+      <div class="rrow"><span class="rk">Email</span><span class="rv" id="s-email">—</span></div>
+      <div class="rrow"><span class="rk">Status</span><span class="rv" style="color:#3B6D11">Verified ✓</span></div>
+    </div>
+    <button class="btn-new" onclick="reset()">Register another student</button>
+  </div>
+
+  <div class="footer">
+    <div class="footer-credit">
+      Developed by <strong>Kunwar Aditya Panwar</strong> &middot; Roll no. <strong>MRT24UGBCS080</strong> &middot; B.Tech CSE<br>
+      Submitted to <span class="ul">Mr. Avinash Pathak</span>, Asst. Professor &middot; <strong>Shobhit University</strong>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+let cd=null,tv=60,otp='';
+function genOTP(){return String(Math.floor(100000+Math.random()*900000));}
+function setStep(n){
+  [1,2,3].forEach(i=>{
+    const sn=document.getElementById('sn'+i),sl=document.getElementById('sl'+i);
+    if(i<n){sn.className='snum done';sn.innerHTML='<i class="ti ti-check" style="font-size:11px"></i>';sl.className='slbl done';}
+    else if(i===n){sn.className='snum active';sn.innerHTML=i;sl.className='slbl active';}
+    else{sn.className='snum';sn.innerHTML=i;sl.className='slbl';}
+    if(i<3)document.getElementById('ln'+i).className='sline'+(i<n?' done':'');
+  });
+}
+function goStep2(){
+  const fn=document.getElementById('f-fname').value.trim();
+  const ln=document.getElementById('f-lname').value.trim();
+  const roll=document.getElementById('f-roll').value.trim();
+  const prog=document.getElementById('f-prog').value;
+  const email=document.getElementById('f-email').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const e=document.getElementById('err1');
+  if(!fn||!ln||!roll||!prog||!email||!phone){e.style.display='block';e.textContent='Please fill in all fields before continuing.';return;}
+  if(phone.length<10){e.style.display='block';e.textContent='Please enter a valid 10-digit mobile number.';return;}
+  e.style.display='none';
+  otp=genOTP();
+  const masked=phone.slice(0,2)+'*****'+phone.slice(-2);
+  document.getElementById('otp-info').innerHTML='OTP sent to <strong>+91 '+masked+'</strong>.<br><span style="color:#185FA5;font-weight:500">Demo OTP: '+otp+'</span>';
+  document.getElementById('step1').style.display='none';
+  document.getElementById('step2').style.display='block';
+  setStep(2);startTimer();
+  setTimeout(()=>document.getElementById('o0').focus(),50);
+}
+function back(){
+  if(cd)clearInterval(cd);
+  document.getElementById('step2').style.display='none';
+  document.getElementById('step1').style.display='block';
+  setStep(1);
+  document.querySelectorAll('.obox').forEach(b=>{b.value='';b.classList.remove('filled');});
+  document.getElementById('err2').style.display='none';
+}
+function startTimer(){
+  tv=60;document.getElementById('tcnt').textContent=tv;
+  document.getElementById('rtxt').style.display='inline';
+  document.getElementById('rbtn').disabled=true;
+  if(cd)clearInterval(cd);
+  cd=setInterval(()=>{tv--;document.getElementById('tcnt').textContent=tv;if(tv<=0){clearInterval(cd);document.getElementById('rtxt').style.display='none';document.getElementById('rbtn').disabled=false;}},1000);
+}
+function resend(){
+  otp=genOTP();
+  const phone=document.getElementById('f-phone').value.trim();
+  const masked=phone.slice(0,2)+'*****'+phone.slice(-2);
+  document.getElementById('otp-info').innerHTML='New OTP sent to <strong>+91 '+masked+'</strong>.<br><span style="color:#185FA5;font-weight:500">Demo OTP: '+otp+'</span>';
+  document.querySelectorAll('.obox').forEach(b=>{b.value='';b.classList.remove('filled');});
+  document.getElementById('err2').style.display='none';
+  startTimer();setTimeout(()=>document.getElementById('o0').focus(),50);
+}
+function verify(){
+  const code=Array.from(document.querySelectorAll('.obox')).map(b=>b.value).join('');
+  const e=document.getElementById('err2');
+  if(code.length<6){e.style.display='block';e.textContent='Please enter all 6 digits of the OTP.';return;}
+  if(code!==otp){e.style.display='block';e.textContent='Incorrect OTP. Check the demo code shown above and try again.';return;}
+  if(cd)clearInterval(cd);
+  document.getElementById('s-name').textContent=document.getElementById('f-fname').value.trim()+' '+document.getElementById('f-lname').value.trim();
+  document.getElementById('s-roll').textContent=document.getElementById('f-roll').value.trim().toUpperCase();
+  document.getElementById('s-prog').textContent=document.getElementById('f-prog').value;
+  document.getElementById('s-phone').textContent='+91 '+document.getElementById('f-phone').value.trim();
+  document.getElementById('s-email').textContent=document.getElementById('f-email').value.trim();
+  document.getElementById('step2').style.display='none';
+  document.getElementById('step3').style.display='block';
+  setStep(3);
+}
+function reset(){
+  ['f-fname','f-lname','f-roll','f-email','f-phone'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-prog').value='';
+  document.querySelectorAll('.obox').forEach(b=>{b.value='';b.classList.remove('filled');});
+  document.getElementById('err1').style.display='none';
+  document.getElementById('err2').style.display='none';
+  document.getElementById('step3').style.display='none';
+  document.getElementById('step1').style.display='block';
+  setStep(1);otp='';
+}
+document.querySelectorAll('.obox').forEach((b,i,a)=>{
+  b.addEventListener('input',function(){
+    const v=this.value.replace(/[^0-9]/g,'');this.value=v.slice(-1);
+    this.classList.toggle('filled',!!this.value);
+    if(this.value&&i<5)a[i+1].focus();
+  });
+  b.addEventListener('keydown',function(e){
+    if(e.key==='Backspace'&&!this.value&&i>0){a[i-1].focus();a[i-1].value='';a[i-1].classList.remove('filled');}
+    if(e.key==='ArrowLeft'&&i>0)a[i-1].focus();
+    if(e.key==='ArrowRight'&&i<5)a[i+1].focus();
+  });
+  b.addEventListener('paste',function(e){
+    e.preventDefault();
+    const p=(e.clipboardData||window.clipboardData).getData('text').replace(/[^0-9]/g,'').slice(0,6);
+    p.split('').forEach((c,j)=>{if(a[i+j]){a[i+j].value=c;a[i+j].classList.add('filled');}});
+    a[Math.min(i+p.length,5)].focus();
+  });
+});
+</script>
